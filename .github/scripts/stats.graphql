@@ -1,0 +1,28 @@
+query($login: String!) {
+  user(login: $login) {
+    login
+    name
+    createdAt
+    repositories(first: 1, isFork: false) { totalCount }
+    followers { totalCount }
+    stars { totalCount }
+    issues { totalCount }
+    pullRequests { totalCount }
+    contributionsCollection {
+      totalCommitContributions
+      totalIssueContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+      totalRepositoryContributions
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionLevel
+          }
+        }
+      }
+    }
+  }
+}

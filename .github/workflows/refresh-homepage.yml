@@ -1,0 +1,64 @@
+name: 刷新主页卡片与贡献小蛇
+
+on:
+  schedule:
+    - cron: "17 17 * * *" # 北京时间每天 01:17 刷新
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/refresh-homepage.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-homepage
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 抓取 GitHub 数据
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/fetch_data.py "${{ github.repository_owner }}"
+
+      - name: 聚合语言与 star 数据
+        run: python .github/scripts/aggregate_langs.py build/repos.json build/langs.json
+
+      - name: 生成统计卡片与贡献小蛇
+        run: python .github/scripts/render_cards.py
+
+      - name: 尝试用 Platane/snk 覆盖为动效小蛇（失败则保留自绘版）
+        continue-on-error: true
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake.svg?color_base=1a1b26&color_bg=#161821&color_grid=#292e42&color_snake=#7dcfff&color_head=#bb9af7
+            assets/snake-dark.svg?color_base=0d1117&color_bg=#161b22&color_grid=#21262d&color_snake=#58a6ff&color_head=#bc8cff&palette=github-dark
+
+      - name: 提交结果
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 自动刷新主页统计卡片与贡献小蛇"
+            git push
+          else
+            echo "assets 无变化，跳过提交"
+          fi
