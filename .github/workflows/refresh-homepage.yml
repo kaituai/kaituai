@@ -38,7 +38,10 @@ jobs:
       - name: 聚合语言与 star 数据
         run: python .github/scripts/aggregate_langs.py build/repos.json build/langs.json
 
-      - name: 生成统计卡片与贡献小蛇
+      - name: 生成精选项目与联系数据
+        run: python .github/scripts/build_projects.py "${{ github.repository_owner }}"
+
+      - name: 生成玻璃统计卡片与技术栈图标墙
         run: python .github/scripts/render_cards.py
 
       - name: 尝试用 Platane/snk 覆盖为动效小蛇（失败则保留自绘版）
@@ -47,8 +50,12 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/snake.svg?color_base=1a1b26&color_bg=#161821&color_grid=#292e42&color_snake=#7dcfff&color_head=#bb9af7
-            assets/snake-dark.svg?color_base=0d1117&color_bg=#161b22&color_grid=#21262d&color_snake=#58a6ff&color_head=#bc8cff&palette=github-dark
+            assets/snake.svg?color_base=1a1b26&color_bg=#ffffff&color_grid=#d0d7de&color_snake=#0969da&color_head=#8250df
+            assets/snake-dark.svg?color_base=0d1117&color_bg=#0d1117&color_grid=#21262d&color_snake=#58a6ff&color_head=#bc8cff&palette=github-dark
+
+      - name: 为动效小蛇套上统一玻璃外框
+        continue-on-error: true
+        run: python .github/scripts/wrap_snake.py
 
       - name: 提交结果
         run: |

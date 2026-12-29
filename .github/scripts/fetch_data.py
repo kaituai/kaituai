@@ -45,7 +45,9 @@ query($login: String!, $n: Int) {
         name
         stargazerCount
         forkCount
+        pushedAt
         primaryLanguage { name }
+        repositoryTopics(first: 6) { nodes { topic { name } } }
         languages(first: 6) { edges { size node { name } } }
       }
     }
