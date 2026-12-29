@@ -52,8 +52,8 @@
 
 <br>
 
-![stars](https://img.shields.io/github/stars/kaituai/zteplus-plugin-mihomo?style=for-the-badge&logo=github&labelColor=1A1B26&color=E0AF68)
-![last commit](https://img.shields.io/github/last-commit/kaituai/zteplus-plugin-mihomo?style=for-the-badge&color=9ECE6A&labelColor=1A1B26)
+![commit activity](https://img.shields.io/github/commit-activity/w/kaituai/zteplus-plugin-mihomo?style=for-the-badge&color=9ECE6A&labelColor=1A1B26)
+![last commit](https://img.shields.io/github/last-commit/kaituai/zteplus-plugin-mihomo?style=for-the-badge&color=BB9AF7&labelColor=1A1B26)
 ![top language](https://img.shields.io/github/languages/top/kaituai/zteplus-plugin-mihomo?style=for-the-badge&color=00ADD8&labelColor=1A1B26&logo=go&logoColor=white)
 
 </td>
@@ -67,11 +67,15 @@
 <a href="https://github.com/kaituai?tab=repositories"><img src="https://img.shields.io/badge/All_Repos-全部仓库→-565F89?style=for-the-badge&labelColor=1A1B26"></a>
 
 <details>
-<summary>📈 zteplus-plugin-mihomo 的 Star 增长曲线</summary>
+<summary>🧰 ZTEPlus 插件生态的其他仓库</summary>
 <br>
-<a href="https://star-history.com/#kaituai/zteplus-plugin-mihomo&Date">
-  <img src="https://api.star-history.com/svg?repos=kaituai/zteplus-plugin-mihomo&type=Date" width="100%" alt="star history">
-</a>
+
+<table>
+<tr><td align="left"><a href="https://github.com/kaituai/zteplus"><img src="https://img.shields.io/badge/zteplus-中兴路由器开_SSH_工具箱-7DCFFF?style=flat-square&labelColor=1A1B26"></a></td></tr>
+<tr><td align="left"><a href="https://github.com/kaituai/opai"><img src="https://img.shields.io/badge/opai-配合_AI_的_PM_工具集-F7768E?style=flat-square&labelColor=1A1B26"></a></td></tr>
+<tr><td align="left"><a href="https://github.com/kaituai?tab=repositories&q=&type=source"><img src="https://img.shields.io/badge/更多-查看全部自研仓库-565F89?style=flat-square&labelColor=1A1B26"></a></td></tr>
+</table>
+
 </details>
 
 </div>
@@ -124,8 +128,7 @@
 <div align="center">
 
 <a href="https://github.com/kaituai"><img src="https://img.shields.io/badge/GitHub-@kaituai-1A1B26?style=for-the-badge&logo=github&color=7AA2F7"></a>
-<!-- TODO: 把下面 mailto 和徽章文字换成你自己的邮箱 -->
-<a href="mailto:you@example.com"><img src="https://img.shields.io/badge/Email-you@example.com-9ECE6A?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1A1B26"></a>
+<a href="mailto:254808065+kaituai@users.noreply.github.com"><img src="https://img.shields.io/badge/Email-GitHub_转发邮箱-9ECE6A?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1A1B26"></a>
 <img src="https://img.shields.io/badge/Status-欢迎合作与拍砖-BB9AF7?style=for-the-badge&labelColor=1A1B26">
 
 </div>
